@@ -6,8 +6,34 @@
   <meta name="theme-color" content="#f7f7ef">
   <meta name="description" content="ENSAIO is developing a narrative review of how AI can use routine clinical tests to answer questions beyond the reason they were ordered.">
   <title>ENSAIO | Opportunistic AI in Medicine</title>
+  <script>
+    // Show only the view named in the URL before site.js runs, so slow connections don't flash every view.
+    (function (root) {
+      var id = location.hash.slice(1), view = "home";
+      if (/^(evidence|example-|tab-|ct-|ecg-|xray-|retina-)/.test(id)) view = "evidence";
+      else if (/^(review|review-title)$/.test(id)) view = "review";
+      else if (/^(team|team-title)$/.test(id)) view = "team";
+      else if (/^(participate|participate-title)$/.test(id)) view = "participate";
+      root.dataset.view = view;
+      root.classList.add("view-pending");
+      // If site.js never runs, fall back to showing everything.
+      setTimeout(function () { root.classList.remove("view-pending"); }, 4000);
+    })(document.documentElement);
+  </script>
   <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Once the domain is chosen: make canonical/hreflang URLs absolute, add og:url and og:image (assets/og-image.jpg, 1200x630), switch twitter:card to summary_large_image, and add sitemap.xml + a Sitemap line in robots.txt. -->
+  <link rel="canonical" href="./">
+  <link rel="alternate" hreflang="en" href="./">
   <link rel="alternate" hreflang="pt-BR" href="pt-br.html">
+  <link rel="alternate" hreflang="x-default" href="./">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ENSAIO">
+  <meta property="og:title" content="ENSAIO | Opportunistic AI in Medicine">
+  <meta property="og:description" content="ENSAIO is developing a narrative review of how AI can use routine clinical tests to answer questions beyond the reason they were ordered.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta name="twitter:card" content="summary">
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -22,7 +48,6 @@
         <img src="assets/mit-critical-data.png" alt="MIT Critical Data" width="335" height="78">
       </a>
       <button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
-      <a class="language-switch" href="pt-br.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
       <nav id="site-nav" aria-label="Main navigation">
         <a href="#home">Home</a>
         <a href="#evidence">Evidence</a>
@@ -30,6 +55,7 @@
         <a href="#team">Team</a>
         <a href="#participate">Get involved</a>
       </nav>
+      <a class="language-switch" href="pt-br.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
     </div>
   </header>
 
@@ -45,7 +71,10 @@
       </div>
 
       <figure class="hero-image">
-        <img src="assets/hoh-rainforest.webp" srcset="assets/hoh-rainforest-compact.webp 440w, assets/hoh-rainforest-small.webp 768w, assets/hoh-rainforest.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1336px) 45vw, 600px" alt="Ferns and moss-covered trees surround a shallow stream in the Hoh Rainforest" width="1440" height="1921" fetchpriority="high">
+        <picture>
+          <source media="(max-width: 900px)" srcset="assets/hoh-rainforest-wide-720.webp 720w, assets/hoh-rainforest-wide-1080.webp 1080w" sizes="calc(100vw - 40px)" width="1080" height="878">
+          <img src="assets/hoh-rainforest-768.webp" srcset="assets/hoh-rainforest-440.webp 440w, assets/hoh-rainforest-768.webp 768w, assets/hoh-rainforest-1080.webp 1080w, assets/hoh-rainforest-1440.webp 1440w" sizes="(max-width: 1336px) 45vw, 600px" alt="Ferns and moss-covered trees surround a shallow stream in the Hoh Rainforest" width="1440" height="1921" fetchpriority="high">
+        </picture>
       </figure>
     </section>
 
@@ -140,7 +169,7 @@
           <dl class="example-notes">
             <div><dt>Original test</dt><dd>Retinal photography obtained for an eye assessment.</dd></div>
             <div><dt>Secondary question</dt><dd>Does the image carry a signal associated with chronic kidney disease?</dd></div>
-            <div><dt>Evidence</dt><dd>A cross-sectional study trained and evaluated a model in community cohorts in Singapore and China.</dd></div>
+            <div><dt>Evidence</dt><dd>Researchers developed and internally validated the model in a Singapore cohort, then tested it in separate cohorts in Singapore and Beijing.</dd></div>
             <div><dt>What remains open</dt><dd>How the tool would perform in different populations and how flagged patients would receive confirmatory testing.</dd></div>
           </dl>
           <a class="text-link" href="https://pubmed.ncbi.nlm.nih.gov/33328123/">Read Sabanayagam et al., 2020</a>
@@ -192,29 +221,10 @@
 
     <section class="team wrap section-spacing" data-view="team" id="team" aria-labelledby="team-title">
       <h1 class="view-title" id="team-title" tabindex="-1">ENSAIO team</h1>
-      <p class="team-intro">Team names, roles, and photographs will be added here.</p>
-      <ul class="team-grid" role="list">
-        <li>
-          <div class="team-photo" aria-hidden="true"></div>
-          <p class="team-name">Name to be added</p>
-          <p class="team-role">Role to be added</p>
-        </li>
-        <li>
-          <div class="team-photo" aria-hidden="true"></div>
-          <p class="team-name">Name to be added</p>
-          <p class="team-role">Role to be added</p>
-        </li>
-        <li>
-          <div class="team-photo" aria-hidden="true"></div>
-          <p class="team-name">Name to be added</p>
-          <p class="team-role">Role to be added</p>
-        </li>
-        <li>
-          <div class="team-photo" aria-hidden="true"></div>
-          <p class="team-name">Name to be added</p>
-          <p class="team-role">Role to be added</p>
-        </li>
-      </ul>
+      <div class="team-pending">
+        <p>Team names, roles, and photographs will be added here.</p>
+        <a class="button button-outline" href="#participate">Get involved</a>
+      </div>
     </section>
 
     <section class="wrap section-spacing participate" data-view="participate" id="participate" aria-labelledby="participate-title">
@@ -248,15 +258,18 @@
   </footer>
 
   <dialog id="worksheet" aria-labelledby="worksheet-title">
-    <form id="worksheet-form">
+    <form id="worksheet-form" novalidate>
       <div class="dialog-heading">
-        <h2 id="worksheet-title">Draft a protocol</h2>
+        <h2 id="worksheet-title" tabindex="-1" autofocus>Draft a protocol</h2>
         <button type="button" class="close-dialog" aria-label="Close protocol worksheet">×</button>
       </div>
       <p>Download a Markdown copy of your draft to share with collaborators. Your entries stay in this browser tab. Use study-level information only.</p>
-      <label>Working title (required) <input name="title" maxlength="160" required></label>
-      <label>Existing test and original indication (required) <textarea name="test" rows="2" required></textarea></label>
-      <label>Secondary question and reference standard (required) <textarea name="target" rows="2" required></textarea></label>
+      <label>Working title (required) <input name="title" maxlength="160" required aria-describedby="error-title"></label>
+      <p class="field-error" id="error-title" hidden></p>
+      <label>Existing test and original indication (required) <textarea name="test" rows="2" required aria-describedby="error-test"></textarea></label>
+      <p class="field-error" id="error-test" hidden></p>
+      <label>Secondary question and reference standard (required) <textarea name="target" rows="2" required aria-describedby="error-target"></textarea></label>
+      <p class="field-error" id="error-target" hidden></p>
       <label>Population, validation, and potential confounders <textarea name="validation" rows="2"></textarea></label>
       <label>Follow-up, false positives, and access to confirmation <textarea name="followup" rows="2"></textarea></label>
       <div class="dialog-actions">

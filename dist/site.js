@@ -1,7 +1,8 @@
 const menu = document.querySelector(".nav-toggle");
 const navigation = document.querySelector("#site-nav");
-const compactLayout = window.matchMedia("(max-width: 1100px)");
+const compactLayout = window.matchMedia("(max-width: 760px)");
 const main = document.querySelector("main");
+const dialog = document.querySelector("#worksheet");
 const views = [...main.querySelectorAll("[data-view]")];
 const viewLinks = [...navigation.querySelectorAll("a")];
 const homeTitle = document.title;
@@ -16,11 +17,21 @@ function updateView(moveFocus) {
   const view = target?.closest("[data-view]")?.dataset.view ?? "home";
   const activeLink = viewLinks.find((link) => link.hash === "#" + view);
 
+  if (view !== "participate" && dialog.open) {
+    dialog.close();
+  }
+  if (compactLayout.matches && !navigation.hidden) {
+    setMenu(false);
+  }
   for (const section of views) {
     section.hidden = section.dataset.view !== view;
   }
   for (const link of viewLinks) {
-    link.setAttribute("aria-current", link === activeLink ? "page" : "false");
+    if (link === activeLink) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
   }
   document.title = view === "home" ? homeTitle : activeLink.textContent.trim() + " | ENSAIO";
 
@@ -42,6 +53,10 @@ function setMenu(open) {
 }
 
 function updateNavigation() {
+  if (compactLayout.matches && navigation.contains(document.activeElement)) {
+    menu.hidden = false;
+    menu.focus();
+  }
   menu.hidden = !compactLayout.matches;
   setMenu(!compactLayout.matches);
 }
@@ -54,6 +69,12 @@ navigation.addEventListener("click", (event) => {
   }
   if (compactLayout.matches) {
     setMenu(false);
+  }
+});
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.button !== 0 || hasModifier(event) || link.closest(".tab-list")) {
+    return;
   }
   if (link.hash === window.location.hash) {
     event.preventDefault();
@@ -97,8 +118,13 @@ function selectTab(index, focus) {
 }
 
 function selectLinkedExample() {
-  const index = tabs.findIndex((tab) => tab.hash === window.location.hash);
-  selectTab(Math.max(index, 0), false);
+  const target = document.getElementById(window.location.hash.slice(1));
+  const index = target ? panels.findIndex((panel) => panel.contains(target)) : -1;
+  if (index >= 0) {
+    selectTab(index, false);
+  } else if (!tabs.some((tab) => tab.getAttribute("aria-selected") === "true")) {
+    selectTab(0, false);
+  }
 }
 
 function activateExample(index) {
@@ -145,20 +171,27 @@ tabs.forEach((tab, index) => {
 
 selectLinkedExample();
 updateView(false);
+document.documentElement.classList.remove("view-pending");
 window.addEventListener("hashchange", () => {
   selectLinkedExample();
   updateView(true);
 });
 
-const dialog = document.querySelector("#worksheet");
 const openWorksheet = document.querySelector("#open-worksheet");
 const worksheetForm = document.querySelector("#worksheet-form");
 const downloadStatus = document.querySelector("#download-status");
 const requiredFields = worksheetForm.querySelectorAll("[required]");
 
+function showFieldError(field, message) {
+  const error = document.getElementById("error-" + field.name);
+  field.setAttribute("aria-invalid", String(Boolean(message)));
+  error.textContent = message;
+  error.hidden = !message;
+}
+
 worksheetForm.addEventListener("input", (event) => {
-  if (event.target.required) {
-    event.target.setCustomValidity("");
+  if (event.target.required && event.target.value.trim()) {
+    showFieldError(event.target, "");
   }
   downloadStatus.textContent = "";
 });
@@ -174,10 +207,15 @@ if (typeof dialog.showModal === "function") {
 
 worksheetForm.addEventListener("submit", (event) => {
   event.preventDefault();
+  let firstInvalid = null;
   for (const field of requiredFields) {
-    field.setCustomValidity(field.value.trim() ? "" : "Enter an answer before downloading your draft.");
+    const label = field.labels[0].firstChild.textContent.replace("(required)", "").trim();
+    const missing = !field.value.trim();
+    showFieldError(field, missing ? `Enter the ${label.toLowerCase()} before downloading your draft.` : "");
+    firstInvalid ??= missing ? field : null;
   }
-  if (!worksheetForm.reportValidity()) {
+  if (firstInvalid) {
+    firstInvalid.focus();
     return;
   }
 
@@ -191,7 +229,7 @@ worksheetForm.addEventListener("submit", (event) => {
   ];
   const content = ["# ENSAIO — Opportunistic AI in Medicine draft protocol"];
   for (const [name, label] of headings) {
-    content.push(`## ${label}`, data.get(name).trim());
+    content.push(`## ${label}`, data.get(name).trim() || "_Not provided._");
   }
   const file = new Blob([content.join("\n\n") + "\n"], { type: "text/markdown;charset=utf-8" });
   const url = URL.createObjectURL(file);
@@ -202,5 +240,8 @@ worksheetForm.addEventListener("submit", (event) => {
   anchor.click();
   anchor.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  downloadStatus.textContent = "Your draft is ready in your downloads.";
+  downloadStatus.textContent = "";
+  window.requestAnimationFrame(() => {
+    downloadStatus.textContent = "Your draft is ready in your downloads.";
+  });
 });
