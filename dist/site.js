@@ -1,0 +1,127 @@
+const menu = document.querySelector(".nav-toggle");
+const navigation = document.querySelector("#site-nav");
+const compactLayout = window.matchMedia("(max-width: 700px)");
+
+function setMenu(open) {
+  navigation.hidden = !open;
+  menu.setAttribute("aria-expanded", String(open));
+}
+
+function updateNavigation() {
+  menu.hidden = !compactLayout.matches;
+  setMenu(!compactLayout.matches);
+}
+
+menu.addEventListener("click", () => setMenu(navigation.hidden));
+navigation.addEventListener("click", (event) => {
+  if (compactLayout.matches && event.target.closest("a")) {
+    setMenu(false);
+  }
+});
+document.querySelector(".site-header").addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && compactLayout.matches && !navigation.hidden) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+compactLayout.addEventListener("change", updateNavigation);
+updateNavigation();
+
+const tabList = document.querySelector(".tab-list");
+const tabs = [...tabList.querySelectorAll("a")];
+const panels = tabs.map((tab) => document.querySelector(tab.hash));
+
+function selectTab(index, focus) {
+  tabs.forEach((tab, position) => {
+    const selected = position === index;
+    tab.setAttribute("aria-selected", String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    panels[position].hidden = !selected;
+  });
+  if (focus) {
+    tabs[index].focus();
+  }
+}
+
+function selectLinkedExample() {
+  const index = tabs.findIndex((tab) => tab.hash === window.location.hash);
+  if (index >= 0) {
+    selectTab(index, false);
+    return true;
+  }
+  return false;
+}
+
+tabList.setAttribute("role", "tablist");
+tabs.forEach((tab, index) => {
+  const panel = panels[index];
+  tab.setAttribute("role", "tab");
+  tab.setAttribute("aria-controls", panel.id);
+  panel.setAttribute("role", "tabpanel");
+  panel.setAttribute("aria-labelledby", tab.id);
+  panel.tabIndex = 0;
+
+  tab.addEventListener("click", (event) => {
+    event.preventDefault();
+    selectTab(index, true);
+  });
+
+  tab.addEventListener("keydown", (event) => {
+    const destinations = {
+      ArrowLeft: (index + tabs.length - 1) % tabs.length,
+      ArrowRight: (index + 1) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+    };
+    const destination = destinations[event.key];
+    if (typeof destination === "number") {
+      event.preventDefault();
+      selectTab(destination, true);
+    }
+  });
+});
+
+if (!selectLinkedExample()) {
+  selectTab(0, false);
+}
+window.addEventListener("hashchange", selectLinkedExample);
+
+const dialog = document.querySelector("#worksheet");
+const openWorksheet = document.querySelector("#open-worksheet");
+const worksheetForm = document.querySelector("#worksheet-form");
+const downloadStatus = document.querySelector("#download-status");
+
+if (typeof dialog.showModal === "function") {
+  openWorksheet.hidden = false;
+  openWorksheet.addEventListener("click", () => {
+    downloadStatus.textContent = "";
+    dialog.showModal();
+  });
+  dialog.querySelector(".close-dialog").addEventListener("click", () => dialog.close());
+}
+
+worksheetForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const data = new FormData(worksheetForm);
+  const headings = [
+    ["title", "Working title"],
+    ["test", "Existing test and original indication"],
+    ["target", "Secondary question and reference standard"],
+    ["validation", "Population, validation, and potential confounders"],
+    ["followup", "Follow-up, false positives, and access to confirmation"],
+  ];
+  const content = ["# Opportunistic AI in Medicine — Draft protocol"];
+  for (const [name, label] of headings) {
+    content.push(`## ${label}`, data.get(name).trim());
+  }
+  const file = new Blob([content.join("\n\n") + "\n"], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(file);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = "opportunistic-ai-draft-protocol.md";
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  downloadStatus.textContent = "Your draft is ready in your downloads.";
+});
