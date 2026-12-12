@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f7ef">
-  <meta name="description" content="ENSAIO is a proposed scoping review of how AI can use routine clinical tests to answer questions beyond the reason they were ordered.">
+  <meta name="description" content="ENSAIO is developing a narrative review of how AI can use routine clinical tests to answer questions beyond the reason they were ordered.">
   <title>ENSAIO | Opportunistic AI in Medicine</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="alternate" hreflang="pt-BR" href="pt-br.html">
   <script src="site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="home">
-    <div class="wrap header-inner">
+    <div class="wrap header-inner header-with-nav">
       <a class="wordmark" href="#home">
         <strong>ENSAIO</strong>
         <span class="wordmark-secondary">Opportunistic AI in Medicine</span>
@@ -21,6 +22,7 @@
         <img src="assets/mit-critical-data.png" alt="MIT Critical Data" width="335" height="78">
       </a>
       <button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
+      <a class="language-switch" href="pt-br.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
       <nav id="site-nav" aria-label="Main navigation">
         <a href="#home">Home</a>
         <a href="#evidence">Evidence</a>
@@ -35,10 +37,10 @@
     <section class="hero wrap" data-view="home" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title" tabindex="-1">What else can a test tell us?</h1>
-        <p class="hero-lead">ENSAIO studies what AI can find in routine tests patients have already had and what it takes to use those findings responsibly.</p>
+        <p class="hero-lead">ENSAIO is developing a narrative review for clinicians and health AI researchers studying what routine tests can reveal beyond their original purpose.</p>
         <div class="actions">
           <a class="button button-primary" href="#evidence">Explore the evidence</a>
-          <a class="button button-outline" href="#review">Read the review plan</a>
+          <a class="button button-outline" href="#participate">Prepare a protocol</a>
         </div>
       </div>
 
@@ -64,6 +66,7 @@
               <dd>Signs of reduced heart pumping function, usually assessed with echocardiography.</dd>
             </div>
           </dl>
+          <p class="overview-note">Where confirmatory testing is hard to access, an existing test may help identify who needs further evaluation. That possibility makes local validation and a clear follow-up plan especially important.</p>
         </div>
       </div>
     </section>
@@ -71,9 +74,9 @@
     <section class="evidence wrap section-spacing" data-view="evidence" id="evidence" aria-labelledby="evidence-title">
       <div class="section-heading">
         <div>
-          <h2 id="evidence-title" tabindex="-1">Evidence by test type</h2>
+          <h2 id="evidence-title" tabindex="-1">Published examples by test type</h2>
         </div>
-        <p>These studies illustrate how the original test, the new question, and the evidence vary across modalities. The scoping review will map the literature more broadly.</p>
+        <p>These selected studies illustrate how the original indication, the new question, and the strength of evidence can vary by test.</p>
       </div>
 
       <div class="explorer">
@@ -92,8 +95,8 @@
           <dl class="example-notes">
             <div><dt>Original test</dt><dd>A chest CT acquired for a different indication.</dd></div>
             <div><dt>Secondary question</dt><dd>Is coronary artery calcium present?</dd></div>
-            <div><dt>Evidence</dt><dd>In NOTIFY-1, notifying patients and clinicians of incidental calcium increased statin prescriptions over six months.</dd></div>
-            <div><dt>What remains open</dt><dd>Whether notification reduces cardiovascular events and how often it prompts additional testing.</dd></div>
+            <div><dt>Evidence</dt><dd>In NOTIFY-1, notifying patients and clinicians was followed by more statin prescriptions and more testing for coronary disease over six months.</dd></div>
+            <div><dt>What remains open</dt><dd>Whether notification reduces cardiovascular events and how the additional testing burden varies across settings.</dd></div>
           </dl>
           <a class="text-link" href="https://pubmed.ncbi.nlm.nih.gov/36342823/">Read Sandhu et al., 2023</a>
         </article>
@@ -105,9 +108,9 @@
             <p>An AI model can use the electrical waveform to flag possible reduced pumping function. An echocardiogram can confirm the finding.</p>
           </div>
           <dl class="example-notes">
-            <div><dt>Original test</dt><dd>A routine 12-lead ECG, such as a preoperative check.</dd></div>
+            <div><dt>Original test</dt><dd>A routine 12-lead ECG. A preoperative check is one possible use case.</dd></div>
             <div><dt>Secondary question</dt><dd>Could the patient have reduced left ventricular ejection fraction?</dd></div>
-            <div><dt>Evidence</dt><dd>A pragmatic randomized trial found that giving clinicians access to the AI result increased detection of low ejection fraction.</dd></div>
+            <div><dt>Evidence</dt><dd>In a pragmatic randomized trial in primary care, giving clinicians access to the AI result increased detection of low ejection fraction.</dd></div>
             <div><dt>What remains open</dt><dd>How well the pathway works where echocardiography and specialist follow-up are harder to access.</dd></div>
           </dl>
           <a class="text-link" href="https://pubmed.ncbi.nlm.nih.gov/33958795/">Read Yao et al., 2021</a>
@@ -149,13 +152,13 @@
       <div class="wrap section-spacing">
         <div class="section-heading">
           <div>
-            <h2 id="review-title" tabindex="-1">Proposed review methods</h2>
+            <h2 id="review-title" tabindex="-1">Narrative review in development</h2>
           </div>
-          <p>Which applications have been studied, in which populations, and how far have they been validated? The protocol proposes a reproducible search across specialties to answer those questions.</p>
+          <p>ENSAIO is developing a shared definition across clinical specialties, a working classification, and questions for future studies. The review draws on selected studies to see where opportunities have emerged and where evidence is still thin.</p>
         </div>
         <div class="review-grid">
           <div class="classification">
-            <h3>How we’ll classify each use</h3>
+            <h3>A working classification</h3>
             <dl>
               <div><dt>Type 1: Opportunistic quantification</dt><dd>A reader could measure the feature on the original test, as with calcium on a chest CT.</dd></div>
               <div><dt>Type 2: Latent signal extraction</dt><dd>The target requires a separate reference, as with lung function estimated from an X-ray.</dd></div>
@@ -164,25 +167,26 @@
           </div>
 
           <div class="methods">
-            <h3>Planned methods</h3>
+            <h3>What we’re examining</h3>
             <details open>
-              <summary>Register the protocol and search</summary>
-              <p>Register the protocol on OSF before full screening and report the review using PRISMA-ScR. Search across specialties using their terminology and combinations of test modalities and targets.</p>
+              <summary>Where studies have found new uses</summary>
+              <p>Review selected papers in small groups to see which specialties, routine tests, and secondary questions researchers have explored.</p>
             </details>
             <details>
-              <summary>Screen and document borderline cases</summary>
-              <p>Use independent reviewers and record the reasoning behind difficult inclusion decisions. Any exclusions suggested by an AI screening aid would receive human review.</p>
+              <summary>Where models have been validated</summary>
+              <p>Consider the populations, clinical settings, and reference standards used in the studies, and where results still need validation in new settings.</p>
             </details>
             <details>
-              <summary>Chart evidence, equity, and harms</summary>
-              <p>Record reference standards, validation design, geographic setting, subgroup performance, false positives, downstream testing, and who receives and acts on a result.</p>
+              <summary>What happens after a result</summary>
+              <p>Look for whether studies account for confounding, false positives, further testing, access to confirmation, and who receives and acts on a result.</p>
             </details>
             <details>
-              <summary>Map the literature and share gaps</summary>
-              <p>Plan an evidence map by modality and target, a terminology map across specialties, and a comparison of where models were developed and where they were validated. The draft also proposes an open registry after publication.</p>
+              <summary>Which questions deserve follow-up</summary>
+              <p>Identify gaps across specialties and settings, and explore whether collaboration between clinical and technical disciplines helps teams find new applications.</p>
             </details>
           </div>
         </div>
+        <a class="button button-outline review-action" href="#participate">Prepare a protocol</a>
       </div>
     </section>
 
@@ -217,7 +221,8 @@
       <div class="participate-inner">
         <div>
           <h2 id="participate-title" tabindex="-1">Bring a research question</h2>
-          <p>Use the worksheet to develop an opportunistic AI study idea or give a colleague feedback. It prompts you to define the original indication, plan validation, and consider what happens after a positive result.</p>
+          <p>Use the worksheet to develop a study idea or give a colleague feedback. Define why the original test was ordered, identify potential confounders, plan validation, and consider what happens after a positive result.</p>
+          <p>ENSAIO is exploring a way for researchers to share protocols and get peer feedback. The worksheet is available now for sharing directly with your collaborators.</p>
         </div>
         <div class="participate-actions">
           <button class="button button-light" id="open-worksheet" type="button" hidden>Draft a protocol</button>
@@ -233,7 +238,7 @@
         <strong>ENSAIO</strong>
         <span class="wordmark-secondary">Opportunistic AI in Medicine</span>
       </a>
-      <p>A scoping review in development</p>
+      <p>A narrative review in development</p>
       <a class="mit-lockup" href="https://criticaldata.mit.edu/">
         <img src="assets/mit-critical-data.png" alt="MIT Critical Data" width="335" height="78">
       </a>

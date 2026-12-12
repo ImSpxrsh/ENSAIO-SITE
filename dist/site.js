@@ -1,6 +1,6 @@
 const menu = document.querySelector(".nav-toggle");
 const navigation = document.querySelector("#site-nav");
-const compactLayout = window.matchMedia("(max-width: 860px)");
+const compactLayout = window.matchMedia("(max-width: 1100px)");
 const main = document.querySelector("main");
 const views = [...main.querySelectorAll("[data-view]")];
 const viewLinks = [...navigation.querySelectorAll("a")];
