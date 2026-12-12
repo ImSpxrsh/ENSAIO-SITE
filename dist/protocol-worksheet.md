@@ -1,4 +1,4 @@
-# Opportunistic AI in Medicine — Protocol worksheet
+# ENSAIO — Opportunistic AI in Medicine protocol worksheet
 
 Use this worksheet to prepare a study proposal or give a collaborator feedback. Use study-level information only.
 

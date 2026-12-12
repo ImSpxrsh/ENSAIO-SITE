@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f7ef">
-  <meta name="description" content="A proposed scoping review of how AI can use routine clinical tests to answer questions beyond the reason they were ordered.">
-  <title>Opportunistic AI in Medicine</title>
+  <meta name="description" content="ENSAIO is a proposed scoping review of how AI can use routine clinical tests to answer questions beyond the reason they were ordered.">
+  <title>ENSAIO | Opportunistic AI in Medicine</title>
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
 </head>
@@ -14,10 +14,13 @@
   <header class="site-header" id="home">
     <div class="wrap header-inner">
       <a class="wordmark" href="#home">
-        <span class="brand-mark" aria-hidden="true"><i></i></span>
-        <span>Opportunistic AI<span class="wordmark-secondary"> in Medicine</span></span>
+        <strong>ENSAIO</strong>
+        <span class="wordmark-secondary">Opportunistic AI in Medicine</span>
       </a>
-      <button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false" hidden>Menu <span aria-hidden="true"></span></button>
+      <a class="mit-lockup" href="https://criticaldata.mit.edu/">
+        <img src="assets/mit-critical-data.png" alt="MIT Critical Data" width="335" height="78">
+      </a>
+      <button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
       <nav id="site-nav" aria-label="Main navigation">
         <a href="#overview">Overview</a>
         <a href="#evidence">Evidence</a>
@@ -27,12 +30,11 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span aria-hidden="true"></span> A CROSS-MODALITY SCOPING REVIEW</p>
-        <h1 id="hero-title">What else can a test <em>tell us?</em></h1>
-        <p class="hero-lead">A routine ECG, X-ray, or scan may hold clues beyond the reason it was ordered. We’re mapping what AI can uncover in tests patients have already had, and what it would take to use those findings responsibly.</p>
+        <h1 id="hero-title">What else can a test tell us?</h1>
+        <p class="hero-lead">ENSAIO studies what AI can find in routine tests patients have already had and what it takes to use those findings responsibly.</p>
         <div class="actions">
           <a class="button button-primary" href="#evidence">Explore the evidence</a>
           <a class="button button-outline" href="#review">Read the review plan</a>
@@ -40,15 +42,14 @@
       </div>
 
       <figure class="hero-image">
-        <img src="assets/hoh-rainforest.webp" srcset="assets/hoh-rainforest-small.webp 768w, assets/hoh-rainforest.webp 1440w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1336px) 45vw, 600px" alt="Ferns and moss-covered trees surround a shallow stream in the Hoh Rainforest" width="1440" height="1921" fetchpriority="high">
+        <img src="assets/hoh-rainforest.webp" srcset="assets/hoh-rainforest-compact.webp 440w, assets/hoh-rainforest-small.webp 768w, assets/hoh-rainforest.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1336px) 45vw, 600px" alt="Ferns and moss-covered trees surround a shallow stream in the Hoh Rainforest" width="1440" height="1921" fetchpriority="high">
       </figure>
     </section>
 
     <section class="overview" id="overview" aria-labelledby="overview-title">
       <div class="wrap overview-inner">
         <div>
-          <p class="eyebrow">THE IDEA</p>
-          <h2 id="overview-title">Same test.<br><em>A second question.</em></h2>
+          <h2 id="overview-title">One test, two questions</h2>
         </div>
         <div class="overview-copy">
           <p>We call a use of AI <strong>opportunistic</strong> when the clinical test would have been performed anyway and the model answers a question outside the original reason for ordering it.</p>
@@ -69,8 +70,7 @@
     <section class="evidence wrap section-spacing" id="evidence" aria-labelledby="evidence-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">FROM THE LITERATURE</p>
-          <h2 id="evidence-title">Signals worth a <em>closer look.</em></h2>
+          <h2 id="evidence-title">Evidence by test type</h2>
         </div>
         <p>These studies illustrate how the original test, the new question, and the evidence vary across modalities. The scoping review will map the literature more broadly.</p>
       </div>
@@ -80,12 +80,12 @@
           <a id="tab-ct" href="#example-ct">Chest CT</a>
           <a id="tab-ecg" href="#example-ecg">ECG</a>
           <a id="tab-xray" href="#example-xray">Chest X-ray</a>
-          <a id="tab-retina" href="#example-retina">Retinal photograph</a>
+          <a id="tab-retina" href="#example-retina">Retinal photo</a>
         </div>
         <article id="example-ct" class="example" aria-labelledby="ct-title">
           <div class="example-heading">
-            <p class="type-label">TYPE 1 · QUANTIFICATION</p>
-            <h3 id="ct-title">Coronary calcium on a chest CT</h3>
+            <h3 id="ct-title">Coronary calcium on chest CT</h3>
+            <p class="type-label">Type 1: Quantification</p>
             <p>Calcium is visible on a chest CT even when the scan was ordered for a different reason. AI can help identify scans that contain this finding.</p>
           </div>
           <dl class="example-notes">
@@ -99,8 +99,8 @@
 
         <article id="example-ecg" class="example" aria-labelledby="ecg-title">
           <div class="example-heading">
-            <p class="type-label">TYPE 2 · LATENT SIGNAL EXTRACTION</p>
             <h3 id="ecg-title">Low ejection fraction from an ECG</h3>
+            <p class="type-label">Type 2: Latent signal extraction</p>
             <p>An AI model can use the electrical waveform to flag possible reduced pumping function. An echocardiogram can confirm the finding.</p>
           </div>
           <dl class="example-notes">
@@ -114,8 +114,8 @@
 
         <article id="example-xray" class="example" aria-labelledby="xray-title">
           <div class="example-heading">
-            <p class="type-label">TYPE 2 · LATENT SIGNAL EXTRACTION</p>
             <h3 id="xray-title">Pulmonary function from a chest X-ray</h3>
+            <p class="type-label">Type 2: Latent signal extraction</p>
             <p>A model can estimate spirometry measures from a chest radiograph, including how much air a person can exhale in the first second.</p>
           </div>
           <dl class="example-notes">
@@ -129,8 +129,8 @@
 
         <article id="example-retina" class="example" aria-labelledby="retina-title">
           <div class="example-heading">
-            <p class="type-label">TYPE 2 · LATENT SIGNAL EXTRACTION</p>
             <h3 id="retina-title">Kidney disease from a retinal photograph</h3>
+            <p class="type-label">Type 2: Latent signal extraction</p>
             <p>Researchers have studied whether features in photographs of the back of the eye can help identify people who may have chronic kidney disease.</p>
           </div>
           <dl class="example-notes">
@@ -148,8 +148,7 @@
       <div class="wrap section-spacing">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">PROPOSED SCOPING REVIEW</p>
-            <h2 id="review-title">How we’ll map <em>the field.</em></h2>
+            <h2 id="review-title">Proposed review methods</h2>
           </div>
           <p>Which applications have been studied, in which populations, and how far have they been validated? The protocol proposes a reproducible search across specialties to answer those questions.</p>
         </div>
@@ -157,8 +156,8 @@
           <div class="classification">
             <h3>How we’ll classify each use</h3>
             <dl>
-              <div><dt>Type 1 · Opportunistic quantification</dt><dd>A reader could measure the feature on the original test, as with calcium on a chest CT.</dd></div>
-              <div><dt>Type 2 · Latent signal extraction</dt><dd>The target requires a separate reference, as with lung function estimated from an X-ray.</dd></div>
+              <div><dt>Type 1: Opportunistic quantification</dt><dd>A reader could measure the feature on the original test, as with calcium on a chest CT.</dd></div>
+              <div><dt>Type 2: Latent signal extraction</dt><dd>The target requires a separate reference, as with lung function estimated from an X-ray.</dd></div>
             </dl>
             <p>Either type can address a <strong>diagnostic</strong> question about a current condition or a <strong>prognostic</strong> question about a future outcome.</p>
           </div>
@@ -189,13 +188,12 @@
     <section class="wrap section-spacing participate" id="participate" aria-labelledby="participate-title">
       <div class="participate-inner">
         <div>
-          <p class="eyebrow">GET INVOLVED</p>
-          <h2 id="participate-title">Bring a <em>research question.</em></h2>
+          <h2 id="participate-title">Bring a research question</h2>
           <p>Use the worksheet to develop an opportunistic AI study idea or give a colleague feedback. It prompts you to define the original indication, plan validation, and consider what happens after a positive result.</p>
         </div>
         <div class="participate-actions">
           <button class="button button-light" id="open-worksheet" type="button" hidden>Draft a protocol</button>
-          <a class="button button-quiet" href="protocol-worksheet.md" download>Download blank worksheet</a>
+          <a class="button button-quiet" href="protocol-worksheet.md" download>Download template</a>
         </div>
       </div>
     </section>
@@ -203,11 +201,17 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <a class="wordmark" href="#home"><span class="brand-mark" aria-hidden="true"><i></i></span>Opportunistic AI in Medicine</a>
+      <a class="wordmark" href="#home">
+        <strong>ENSAIO</strong>
+        <span class="wordmark-secondary">Opportunistic AI in Medicine</span>
+      </a>
       <p>A scoping review in development</p>
+      <a class="mit-lockup" href="https://criticaldata.mit.edu/">
+        <img src="assets/mit-critical-data.png" alt="MIT Critical Data" width="335" height="78">
+      </a>
       <a href="#home" class="text-link">Back to top</a>
     </div>
-    <div class="wrap photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Hoh_Rainforest.jpg">Hoh Rainforest photo by Umn0086</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Cropped for display</div>
+    <p class="wrap photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Hoh_Rainforest.jpg">Hoh Rainforest photo by Umn0086</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Cropped for display.</p>
   </footer>
 
   <dialog id="worksheet" aria-labelledby="worksheet-title">
@@ -217,9 +221,9 @@
         <button type="button" class="close-dialog" aria-label="Close protocol worksheet">×</button>
       </div>
       <p>Download a Markdown copy of your draft to share with collaborators. Your entries stay in this browser tab. Use study-level information only.</p>
-      <label>Working title <input name="title" maxlength="160" required></label>
-      <label>Existing test and original indication <textarea name="test" rows="2" required></textarea></label>
-      <label>Secondary question and reference standard <textarea name="target" rows="2" required></textarea></label>
+      <label>Working title (required) <input name="title" maxlength="160" required></label>
+      <label>Existing test and original indication (required) <textarea name="test" rows="2" required></textarea></label>
+      <label>Secondary question and reference standard (required) <textarea name="target" rows="2" required></textarea></label>
       <label>Population, validation, and potential confounders <textarea name="validation" rows="2"></textarea></label>
       <label>Follow-up, false positives, and access to confirmation <textarea name="followup" rows="2"></textarea></label>
       <div class="dialog-actions">

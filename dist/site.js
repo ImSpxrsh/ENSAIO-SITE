@@ -1,6 +1,6 @@
 const menu = document.querySelector(".nav-toggle");
 const navigation = document.querySelector("#site-nav");
-const compactLayout = window.matchMedia("(max-width: 700px)");
+const compactLayout = window.matchMedia("(max-width: 760px)");
 
 function setMenu(open) {
   navigation.hidden = !open;
@@ -70,6 +70,7 @@ tabs.forEach((tab, index) => {
     const destinations = {
       ArrowLeft: (index + tabs.length - 1) % tabs.length,
       ArrowRight: (index + 1) % tabs.length,
+      " ": index,
       Home: 0,
       End: tabs.length - 1,
     };
@@ -90,6 +91,14 @@ const dialog = document.querySelector("#worksheet");
 const openWorksheet = document.querySelector("#open-worksheet");
 const worksheetForm = document.querySelector("#worksheet-form");
 const downloadStatus = document.querySelector("#download-status");
+const requiredFields = worksheetForm.querySelectorAll("[required]");
+
+worksheetForm.addEventListener("input", (event) => {
+  if (event.target.required) {
+    event.target.setCustomValidity("");
+  }
+  downloadStatus.textContent = "";
+});
 
 if (typeof dialog.showModal === "function") {
   openWorksheet.hidden = false;
@@ -102,6 +111,13 @@ if (typeof dialog.showModal === "function") {
 
 worksheetForm.addEventListener("submit", (event) => {
   event.preventDefault();
+  for (const field of requiredFields) {
+    field.setCustomValidity(field.value.trim() ? "" : "Enter an answer before downloading your draft.");
+  }
+  if (!worksheetForm.reportValidity()) {
+    return;
+  }
+
   const data = new FormData(worksheetForm);
   const headings = [
     ["title", "Working title"],
@@ -110,7 +126,7 @@ worksheetForm.addEventListener("submit", (event) => {
     ["validation", "Population, validation, and potential confounders"],
     ["followup", "Follow-up, false positives, and access to confirmation"],
   ];
-  const content = ["# Opportunistic AI in Medicine — Draft protocol"];
+  const content = ["# ENSAIO — Opportunistic AI in Medicine draft protocol"];
   for (const [name, label] of headings) {
     content.push(`## ${label}`, data.get(name).trim());
   }
