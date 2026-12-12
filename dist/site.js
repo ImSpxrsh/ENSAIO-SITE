@@ -1,6 +1,35 @@
 const menu = document.querySelector(".nav-toggle");
 const navigation = document.querySelector("#site-nav");
-const compactLayout = window.matchMedia("(max-width: 760px)");
+const compactLayout = window.matchMedia("(max-width: 860px)");
+const main = document.querySelector("main");
+const views = [...main.querySelectorAll("[data-view]")];
+const viewLinks = [...navigation.querySelectorAll("a")];
+const homeTitle = document.title;
+
+function updateView(moveFocus) {
+  const hash = window.location.hash;
+  const target = document.getElementById(hash.slice(1));
+  const view = target?.closest("[data-view]")?.dataset.view ?? "home";
+  const activeLink = viewLinks.find((link) => link.hash === "#" + view);
+
+  for (const section of views) {
+    section.hidden = section.dataset.view !== view;
+  }
+  for (const link of viewLinks) {
+    link.setAttribute("aria-current", link === activeLink ? "page" : "false");
+  }
+  document.title = view === "home" ? homeTitle : activeLink.textContent.trim() + " | ENSAIO";
+
+  if (moveFocus) {
+    const heading = views.find((section) => !section.hidden).querySelector("h1, h2");
+    heading.focus({ preventScroll: true });
+  }
+  if (target && main.contains(target) && hash !== activeLink.hash) {
+    target.scrollIntoView({ behavior: "instant" });
+  } else {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+}
 
 function setMenu(open) {
   navigation.hidden = !open;
@@ -14,8 +43,16 @@ function updateNavigation() {
 
 menu.addEventListener("click", () => setMenu(navigation.hidden));
 navigation.addEventListener("click", (event) => {
-  if (compactLayout.matches && event.target.closest("a")) {
+  const link = event.target.closest("a");
+  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+    return;
+  }
+  if (compactLayout.matches) {
     setMenu(false);
+  }
+  if (link.hash === window.location.hash) {
+    event.preventDefault();
+    updateView(true);
   }
 });
 document.querySelector(".site-header").addEventListener("keydown", (event) => {
@@ -26,6 +63,17 @@ document.querySelector(".site-header").addEventListener("keydown", (event) => {
 });
 compactLayout.addEventListener("change", updateNavigation);
 updateNavigation();
+
+document.querySelector(".skip-link").addEventListener("click", (event) => {
+  event.preventDefault();
+  main.focus();
+  main.scrollIntoView({ behavior: "instant" });
+});
+document.querySelector(".back-to-top").addEventListener("click", (event) => {
+  event.preventDefault();
+  document.querySelector(".site-header .wordmark").focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: "instant" });
+});
 
 const tabList = document.querySelector(".tab-list");
 const tabs = [...tabList.querySelectorAll("a")];
@@ -85,7 +133,11 @@ tabs.forEach((tab, index) => {
 if (!selectLinkedExample()) {
   selectTab(0, false);
 }
-window.addEventListener("hashchange", selectLinkedExample);
+updateView(false);
+window.addEventListener("hashchange", () => {
+  selectLinkedExample();
+  updateView(true);
+});
 
 const dialog = document.querySelector("#worksheet");
 const openWorksheet = document.querySelector("#open-worksheet");
