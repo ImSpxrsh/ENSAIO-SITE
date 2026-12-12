@@ -52,7 +52,7 @@
     <section class="overview" data-view="home" id="overview" aria-labelledby="overview-title">
       <div class="wrap overview-inner">
         <div>
-          <h2 id="overview-title">One test, two questions</h2>
+          <h2 id="overview-title" tabindex="-1">One test, two questions</h2>
         </div>
         <div class="overview-copy">
           <p>We call a use of AI <strong>opportunistic</strong> when the clinical test would have been performed anyway and the model answers a question outside the original reason for ordering it.</p>
@@ -74,7 +74,7 @@
     <section class="evidence wrap section-spacing" data-view="evidence" id="evidence" aria-labelledby="evidence-title">
       <div class="section-heading">
         <div>
-          <h2 id="evidence-title" tabindex="-1">Published examples by test type</h2>
+          <h1 class="view-title" id="evidence-title" tabindex="-1">Published examples by test type</h1>
         </div>
         <p>These selected studies illustrate how the original indication, the new question, and the strength of evidence can vary by test.</p>
       </div>
@@ -88,7 +88,7 @@
         </div>
         <article id="example-ct" class="example" aria-labelledby="ct-title">
           <div class="example-heading">
-            <h3 id="ct-title">Coronary calcium on chest CT</h3>
+            <h2 class="view-subtitle" id="ct-title">Coronary calcium on chest CT</h2>
             <p class="type-label">Type 1: Quantification</p>
             <p>Calcium is visible on a chest CT even when the scan was ordered for a different reason. AI can help identify scans that contain this finding.</p>
           </div>
@@ -103,7 +103,7 @@
 
         <article id="example-ecg" class="example" aria-labelledby="ecg-title">
           <div class="example-heading">
-            <h3 id="ecg-title">Low ejection fraction from an ECG</h3>
+            <h2 class="view-subtitle" id="ecg-title">Low ejection fraction from an ECG</h2>
             <p class="type-label">Type 2: Latent signal extraction</p>
             <p>An AI model can use the electrical waveform to flag possible reduced pumping function. An echocardiogram can confirm the finding.</p>
           </div>
@@ -118,7 +118,7 @@
 
         <article id="example-xray" class="example" aria-labelledby="xray-title">
           <div class="example-heading">
-            <h3 id="xray-title">Pulmonary function from a chest X-ray</h3>
+            <h2 class="view-subtitle" id="xray-title">Pulmonary function from a chest X-ray</h2>
             <p class="type-label">Type 2: Latent signal extraction</p>
             <p>A model can estimate spirometry measures from a chest radiograph, including how much air a person can exhale in the first second.</p>
           </div>
@@ -133,7 +133,7 @@
 
         <article id="example-retina" class="example" aria-labelledby="retina-title">
           <div class="example-heading">
-            <h3 id="retina-title">Kidney disease from a retinal photograph</h3>
+            <h2 class="view-subtitle" id="retina-title">Kidney disease from a retinal photograph</h2>
             <p class="type-label">Type 2: Latent signal extraction</p>
             <p>Researchers have studied whether features in photographs of the back of the eye can help identify people who may have chronic kidney disease.</p>
           </div>
@@ -152,13 +152,13 @@
       <div class="wrap section-spacing">
         <div class="section-heading">
           <div>
-            <h2 id="review-title" tabindex="-1">Narrative review in development</h2>
+            <h1 class="view-title" id="review-title" tabindex="-1">Narrative review in development</h1>
           </div>
           <p>ENSAIO is developing a shared definition across clinical specialties, a working classification, and questions for future studies. The review draws on selected studies to see where opportunities have emerged and where evidence is still thin.</p>
         </div>
         <div class="review-grid">
           <div class="classification">
-            <h3>A working classification</h3>
+            <h2 class="view-subtitle">A working classification</h2>
             <dl>
               <div><dt>Type 1: Opportunistic quantification</dt><dd>A reader could measure the feature on the original test, as with calcium on a chest CT.</dd></div>
               <div><dt>Type 2: Latent signal extraction</dt><dd>The target requires a separate reference, as with lung function estimated from an X-ray.</dd></div>
@@ -167,7 +167,7 @@
           </div>
 
           <div class="methods">
-            <h3>What we’re examining</h3>
+            <h2 class="view-subtitle">What we’re examining</h2>
             <details open>
               <summary>Where studies have found new uses</summary>
               <p>Review selected papers in small groups to see which specialties, routine tests, and secondary questions researchers have explored.</p>
@@ -191,7 +191,7 @@
     </section>
 
     <section class="team wrap section-spacing" data-view="team" id="team" aria-labelledby="team-title">
-      <h2 id="team-title" tabindex="-1">ENSAIO team</h2>
+      <h1 class="view-title" id="team-title" tabindex="-1">ENSAIO team</h1>
       <p class="team-intro">Team names, roles, and photographs will be added here.</p>
       <ul class="team-grid" role="list">
         <li>
@@ -220,7 +220,7 @@
     <section class="wrap section-spacing participate" data-view="participate" id="participate" aria-labelledby="participate-title">
       <div class="participate-inner">
         <div>
-          <h2 id="participate-title" tabindex="-1">Bring a research question</h2>
+          <h1 class="view-title" id="participate-title" tabindex="-1">Bring a research question</h1>
           <p>Use the worksheet to develop a study idea or give a colleague feedback. Define why the original test was ordered, identify potential confounders, plan validation, and consider what happens after a positive result.</p>
           <p>ENSAIO is exploring a way for researchers to share protocols and get peer feedback. The worksheet is available now for sharing directly with your collaborators.</p>
         </div>

@@ -6,6 +6,10 @@ const views = [...main.querySelectorAll("[data-view]")];
 const viewLinks = [...navigation.querySelectorAll("a")];
 const homeTitle = document.title;
 
+function hasModifier(event) {
+  return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+}
+
 function updateView(moveFocus) {
   const hash = window.location.hash;
   const target = document.getElementById(hash.slice(1));
@@ -21,8 +25,9 @@ function updateView(moveFocus) {
   document.title = view === "home" ? homeTitle : activeLink.textContent.trim() + " | ENSAIO";
 
   if (moveFocus) {
-    const heading = views.find((section) => !section.hidden).querySelector("h1, h2");
-    heading.focus({ preventScroll: true });
+    const section = target?.closest("[data-view]") ?? views.find((section) => !section.hidden);
+    const focusTarget = target?.matches(".example") ? target : section.querySelector("h1, h2");
+    focusTarget.focus({ preventScroll: true });
   }
   if (target && main.contains(target) && hash !== activeLink.hash) {
     target.scrollIntoView({ behavior: "instant" });
@@ -44,7 +49,7 @@ function updateNavigation() {
 menu.addEventListener("click", () => setMenu(navigation.hidden));
 navigation.addEventListener("click", (event) => {
   const link = event.target.closest("a");
-  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+  if (!link || event.button !== 0 || hasModifier(event)) {
     return;
   }
   if (compactLayout.matches) {
@@ -93,11 +98,13 @@ function selectTab(index, focus) {
 
 function selectLinkedExample() {
   const index = tabs.findIndex((tab) => tab.hash === window.location.hash);
-  if (index >= 0) {
-    selectTab(index, false);
-    return true;
-  }
-  return false;
+  selectTab(Math.max(index, 0), false);
+}
+
+function activateExample(index) {
+  selectTab(index, true);
+  // Keep the selected example in the URL without adding history entries for arrow-key navigation.
+  window.history.replaceState(window.history.state, "", tabs[index].hash);
 }
 
 tabList.setAttribute("role", "tablist");
@@ -110,11 +117,17 @@ tabs.forEach((tab, index) => {
   panel.tabIndex = 0;
 
   tab.addEventListener("click", (event) => {
+    if (event.button !== 0 || hasModifier(event)) {
+      return;
+    }
     event.preventDefault();
-    selectTab(index, true);
+    activateExample(index);
   });
 
   tab.addEventListener("keydown", (event) => {
+    if (hasModifier(event)) {
+      return;
+    }
     const destinations = {
       ArrowLeft: (index + tabs.length - 1) % tabs.length,
       ArrowRight: (index + 1) % tabs.length,
@@ -125,14 +138,12 @@ tabs.forEach((tab, index) => {
     const destination = destinations[event.key];
     if (typeof destination === "number") {
       event.preventDefault();
-      selectTab(destination, true);
+      activateExample(destination);
     }
   });
 });
 
-if (!selectLinkedExample()) {
-  selectTab(0, false);
-}
+selectLinkedExample();
 updateView(false);
 window.addEventListener("hashchange", () => {
   selectLinkedExample();
