@@ -916,43 +916,6 @@ h3, .view-subtitle {
 
 .team-intro-block { max-width: 40rem; }
 .team-intro { margin-top: 1rem; color: var(--ink-soft); font-size: 1.08rem; line-height: 1.6; }
-.working-lanes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0;
-  margin: 2.75rem 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: 2px solid var(--sea-deep);
-}
-.working-lanes li {
-  display: grid;
-  gap: .85rem;
-  padding: 1.75rem 1.5rem 1.75rem 0;
-  border-bottom: 1px solid var(--line-strong);
-}
-.working-lanes li + li {
-  padding-inline-start: 1.5rem;
-  border-inline-start: 1px solid var(--line);
-}
-.lane-index {
-  font-family: var(--mono);
-  font-size: var(--type-xs);
-  font-weight: 650;
-  letter-spacing: .1em;
-  color: var(--coral);
-}
-.working-lanes h2 {
-  font-size: var(--type-lg);
-  line-height: 1.25;
-  color: var(--sea-deep);
-}
-.working-lanes p {
-  color: var(--ink-soft);
-  font-size: 1.02rem;
-  line-height: 1.55;
-  max-width: 28rem;
-}
 .team-pending {
   display: flex;
   flex-wrap: wrap;
@@ -1202,16 +1165,6 @@ dialog textarea {
   .overview-inner { grid-template-columns: 1fr; gap: 2rem; }
   .review-body { padding-top: 1.25rem; }
   .review-intro .view-title { max-width: none; }
-}
-@media (max-width: 860px) {
-  .working-lanes { grid-template-columns: 1fr; }
-  .working-lanes li {
-    padding: 1.35rem 0;
-  }
-  .working-lanes li + li {
-    padding-inline-start: 0;
-    border-inline-start: 0;
-  }
 }
 @media (max-width: 760px) {
   :root { --header-h: 3.85rem; }
